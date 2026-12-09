@@ -599,7 +599,7 @@ def main():
     
     missing_files = []
     for file, description in required_files.items():
-        file_path = os.path.join(SCRIPT_DIR, file)
+        file_path = os.path.join(SCRIPT_DIR, "sumo", file)
         if not os.path. exists(file_path):
             missing_files.append(file)
             print(f"❌ Missing: {file} ({description})")
@@ -615,7 +615,7 @@ def main():
     print("Starting SUMO simulation...")
     print("=" * 60)
     
-    config_path = os.path.join(SCRIPT_DIR, "smartoptix.sumocfg")
+    config_path = os.path.join(SCRIPT_DIR, "sumo", "smartoptix.sumocfg")
     
     try:
         traci. start(["sumo-gui", "-c", config_path])

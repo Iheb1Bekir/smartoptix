@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Simulation outputs (curated results live in simulation/results/)
+simulation/results/latest/
+simulation/live_3d_view*.html
+simulation/plotly.min.js
+
+# PlatformIO
+.pio/
+.vscode/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+
+# Secrets
+.env

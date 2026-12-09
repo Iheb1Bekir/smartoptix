@@ -1,3 +1,5 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # simulation/
 from visualization_3d_plotly import Visualizer3DManager
 import time
 

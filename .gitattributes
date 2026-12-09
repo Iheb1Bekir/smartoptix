@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary
+# Large generated SUMO/OSM inputs: no line diffs, excluded from language stats
+simulation/sumo/*.net.xml -diff linguist-generated
+simulation/sumo/*.osm -diff linguist-generated
+simulation/sumo/routes.rou.xml linguist-generated
