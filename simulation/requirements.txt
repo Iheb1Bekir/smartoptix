@@ -1,0 +1,9 @@
+# SmartOptix simulation - runtime dependencies
+# Tested with Python 3.13 on Windows 11 (December 2026).
+eclipse-sumo==1.29.0   # SUMO binaries: sumo, sumo-gui, netconvert, duarouter
+traci==1.29.0
+sumolib==1.29.0
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+plotly>=5.20          # optional: live 3D view (--3d)
