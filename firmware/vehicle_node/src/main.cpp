@@ -10,10 +10,15 @@
 #include <WiFi.h>
 
 // ============ CONFIGURATION ============
-// CHANGE THESE FOR EACH VEHICLE: 1, 2, or 3
+// Vehicle number: 1, 2 or 3. Set per board by the PlatformIO environment
+// (pio run -e vehicle2 ...); the default below is used otherwise.
+#ifndef VEHICLE_ID
 #define VEHICLE_ID 1
+#endif
 
-// CHANGE THESE TO YOUR ACTUAL MAC ADDRESSES!
+// MAC addresses of the other vehicles (printed on the serial monitor at boot).
+// Left at FF:FF:FF:FF:FF:FF, messages are sent to the ESP-NOW broadcast address,
+// which also works for a three-board demo.
 uint8_t vehicle2_MAC[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}; // Vehicle 2 MAC
 uint8_t vehicle3_MAC[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}; // Vehicle 3 MAC
 
@@ -27,6 +32,7 @@ uint8_t vehicle3_MAC[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}; // Vehicle 3 MAC
 #define BID_MIN 10              // Minimum bid value
 #define BID_MAX 50              // Maximum bid value
 #define FAIRNESS_FACTOR 2.5     // Penalty per completed task
+#define BID_TIMEOUT_MS 3000     // Decide with the bids received so far after this delay
 
 // Pin Definitions
 #define BUILTIN_LED 2           // ESP32 built-in LED
@@ -42,6 +48,7 @@ int tasksCompleted = 0;
 float myBid = 0.0;
 float allBids[3] = {999.0, 999.0, 999.0};  // Bids from all vehicles
 unsigned long lastAuctionTime = 0;
+unsigned long auctionStartTime = 0;
 bool auctionInProgress = false;
 
 // ESP-NOW message structure
@@ -137,6 +144,7 @@ void setupESP_NOW() {
   
   // Register peers (other vehicles)
   esp_now_peer_info_t peerInfo;
+  memset(&peerInfo, 0, sizeof(peerInfo));  // unused fields must be zero
   peerInfo.channel = 0;
   peerInfo.encrypt = false;
   
@@ -222,6 +230,7 @@ void startAuction() {
   Serial.println("\n=== NEW AUCTION STARTED ===");
   currentState = BIDDING;
   auctionInProgress = true;
+  auctionStartTime = millis();
   
   // Calculate bid based on:
   // 1. Random base bid
@@ -255,22 +264,32 @@ void startAuction() {
 
 void checkAuctionResults() {
   // Check if we have bids from all 3 vehicles
-  bool allBidsReceived = true;
+  int bidsReceived = 0;
   for (int i = 0; i < 3; i++) {
-    if (allBids[i] > 900.0) {  // Still waiting for this bid
-      allBidsReceived = false;
-      break;
+    if (allBids[i] <= 900.0) {  // 999 = still waiting for this bid
+      bidsReceived++;
     }
   }
-  
-  if (allBidsReceived && auctionInProgress) {
+  bool allBidsReceived = (bidsReceived == 3);
+
+  // A lost ESP-NOW packet used to leave the node in WAITING forever.
+  // After BID_TIMEOUT_MS the auction is decided with the bids received so far.
+  bool timedOut = (millis() - auctionStartTime) >= BID_TIMEOUT_MS;
+
+  if ((allBidsReceived || timedOut) && auctionInProgress) {
     auctionInProgress = false;
-    
-    // Find winner (lowest bid wins)
+    if (!allBidsReceived) {
+      Serial.print("Bid timeout: deciding with ");
+      Serial.print(bidsReceived);
+      Serial.println("/3 bids");
+    }
+
+    // Find winner (lowest bid wins, ties go to the lowest vehicle ID)
     float minBid = 1000.0;
     int winnerID = 0;
-    
+
     for (int i = 0; i < 3; i++) {
+      if (allBids[i] > 900.0) continue;  // no bid from this vehicle
       if (allBids[i] < minBid) {
         minBid = allBids[i];
         winnerID = i + 1;  // Convert index to Vehicle ID
@@ -387,7 +406,12 @@ void onDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
 }
 
 void onDataReceived(const uint8_t *mac_addr, const uint8_t *data, int len) {
+  // Ignore packets that are not a struct_message (avoids reading past the buffer)
+  if (len != (int)sizeof(incomingMsg)) {
+    return;
+  }
   memcpy(&incomingMsg, data, sizeof(incomingMsg));
+  incomingMsg.messageType[sizeof(incomingMsg.messageType) - 1] = '\0';
   
   int senderID = incomingMsg.senderID;
   
