@@ -80,6 +80,7 @@ curation; README; website; LinkedIn post text.
 │   ├── ARCHITECTURE.md           report design + architecture of the delivered code
 │   ├── HARDWARE.md               ESP32 node: parts, wiring, protocol, build/flash
 │   ├── TEST_REPORT.md            what ran, what passed, what could not be tested
+│   ├── index.html, site.css      project website (GitHub Pages from `main` /docs)
 │   └── images/                   report figures, screenshots, GIFs, result charts
 ├── simulation/
 │   ├── dynamic_simulation.py     SUMO/TraCI simulation (CLI + interactive menu)
@@ -89,8 +90,7 @@ curation; README; website; LinkedIn post text.
 │   ├── results/                  original 2025 results + re-runs after the fixes
 │   ├── tests/                    pytest suite (unit + SUMO integration)
 │   └── requirements.txt
-├── firmware/vehicle_node/        PlatformIO project (platformio.ini, src/main.cpp)
-└── site/                         static GitHub Pages website (no build step)
+└── firmware/vehicle_node/        PlatformIO project (platformio.ini, src/main.cpp)
 ```
 
 ## 6. Work plan
@@ -119,7 +119,7 @@ curation; README; website; LinkedIn post text.
 7. **README**: title, badges, overview, problem, solution, features, architecture diagrams,
    hardware, how it works, setup and run, demo, results (verified versus reported), repo
    structure, team, challenges, future work, acknowledgments, licence.
-8. **Website** (`site/`): one responsive static page in the project's identity (black and white
+8. **Website** (`docs/index.html`, served by GitHub Pages from `main` `/docs`): one responsive static page in the project's identity (black and white
    with bold type, as in the pitch deck). Sections: hero, problem, approach, architecture,
    simulation demo, hardware prototype, results, team, links. Include Open Graph tags so the
    LinkedIn link preview shows a proper card. Make it accessible: semantic HTML, contrast,

@@ -21,3 +21,6 @@ Thumbs.db
 
 # Secrets
 .env
+
+# Local agent/editor launch configs
+.claude/
