@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SmartOptix: decentralized truck–drone delivery | IEEE TSYP 13 RAS/VTS Challenge</title>
   <meta name="description" content="SmartOptix: a decentralized truck–drone last-mile delivery system. SUMO simulation of Tunis with five assignment strategies, an ESP32 auction prototype, and a technical design built on auctions, consensus and digital pheromones. IEEE TSYP 13 RAS/VTS Challenge.">
-  <link rel="canonical" href="https://iheb1bekir.github.io/RAS-VTS-challenge-tsyp-/">
+  <link rel="canonical" href="https://iheb1bekir.github.io/smartoptix/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SmartOptix: decentralized truck–drone delivery">
   <meta property="og:description" content="Trucks and drones that coordinate without a central server. SUMO simulation of Tunis, ESP32 auction prototype, open source. IEEE TSYP 13 RAS/VTS Challenge.">
-  <meta property="og:url" content="https://iheb1bekir.github.io/RAS-VTS-challenge-tsyp-/">
-  <meta property="og:image" content="https://iheb1bekir.github.io/RAS-VTS-challenge-tsyp-/images/og-card.png">
+  <meta property="og:url" content="https://iheb1bekir.github.io/smartoptix/">
+  <meta property="og:image" content="https://iheb1bekir.github.io/smartoptix/images/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="SmartOptix title card with the Tunis road network and truck routes">
@@ -33,7 +33,7 @@
       <li><a href="#demo">Demo</a></li>
       <li><a href="#team">Team</a></li>
     </ul>
-    <a class="btn btn-small" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-">GitHub</a>
+    <a class="btn btn-small" href="https://github.com/Iheb1Bekir/smartoptix">GitHub</a>
   </nav>
 </header>
 
@@ -48,8 +48,8 @@
         tasks among themselves, agree on winners over lossy radio links, and route with
         <em>digital pheromones</em>, as ant colonies do.</p>
       <div class="cta">
-        <a class="btn" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-">View the code</a>
-        <a class="btn btn-ghost" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/ARCHITECTURE.md">Read the architecture</a>
+        <a class="btn" href="https://github.com/Iheb1Bekir/smartoptix">View the code</a>
+        <a class="btn btn-ghost" href="https://github.com/Iheb1Bekir/smartoptix/blob/main/docs/ARCHITECTURE.md">Read the architecture</a>
       </div>
       <ul class="facts" aria-label="Key facts">
         <li><strong>9</strong> trucks</li>
@@ -118,7 +118,7 @@
           assignment strategies are compared: Greedy, Genetic, Hungarian, Dynamic and Manual.
           Drones are energy-aware and follow a state machine. Output: CSV, JSON, plots and an
           optional live 3D view.</p>
-        <p><a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/tree/main/simulation">simulation/</a></p>
+        <p><a href="https://github.com/Iheb1Bekir/smartoptix/tree/main/simulation">simulation/</a></p>
       </article>
       <article class="card">
         <p class="status outline">Builds · 3 boards</p>
@@ -126,14 +126,14 @@
         <p>Three boards auction a task every 10 s over ESP-NOW, with no access point and no
           server. The lowest bid wins, and a fairness penalty spreads wins. A 16×2 LCD shows the
           state and an LED marks the winner.</p>
-        <p><a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/HARDWARE.md">Hardware guide</a></p>
+        <p><a href="https://github.com/Iheb1Bekir/smartoptix/blob/main/docs/HARDWARE.md">Hardware guide</a></p>
       </article>
       <article class="card">
         <p class="status dashed">Design only</p>
         <h3>Decentralized protocol stack</h3>
         <p>The report specifies GSWG consensus, pheromone fields, DLLR routing and AVBR. The
           recovered materials contain no code for them, and the repository says so.</p>
-        <p><a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/ARCHITECTURE.md#c-design-versus-code">Design versus code</a></p>
+        <p><a href="https://github.com/Iheb1Bekir/smartoptix/blob/main/docs/ARCHITECTURE.md#c-design-versus-code">Design versus code</a></p>
       </article>
     </div>
   </div>
@@ -164,7 +164,7 @@
     </figure>
     <p>Assigning deliveries to trucks already on the road (<strong>Dynamic</strong>) flies 15 %
       less than the manual baseline. The static optimisers fly the same distance, because drones
-      launch at the depot. The <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/TECHNICAL_ASSESSMENT.md">technical assessment</a>
+      launch at the depot. The <a href="https://github.com/Iheb1Bekir/smartoptix/blob/main/docs/TECHNICAL_ASSESSMENT.md">technical assessment</a>
       explains why.</p>
 
     <h3 class="sub">Verified: bugs found in the original code</h3>
@@ -194,6 +194,10 @@
 <section id="demo" class="band">
   <div class="wrap">
     <h2>Demo</h2>
+    <div class="cta">
+      <a class="btn" href="https://drive.google.com/file/d/1NEy_UI-4uAwEFsHkyQwIjCtBxLX2U4bw/view">▶ Watch the pitch (3 min)</a>
+      <a class="btn btn-ghost" href="https://drive.google.com/file/d/1nyf7X8yHELGTkAAxQwvM8xz0wJOFPfh6/view">▶ Watch a SUMO run (2.7 min)</a>
+    </div>
     <div class="gallery">
       <figure><img src="images/demo/pitch-architecture-slide.jpg" width="1280" height="720" loading="lazy" alt="Architecture slide from the pitch video"><figcaption>Pitch: architecture</figcaption></figure>
       <figure><img src="images/demo/pitch-pheromone-routing.jpg" width="1280" height="720" loading="lazy" alt="Pheromone routing slide from the pitch video"><figcaption>Pitch: pheromone routing</figcaption></figure>
@@ -225,8 +229,8 @@
 python simulation/dynamic_simulation.py -a dynamic --nogui --seed 42 --no-show
 pytest</code></pre>
     <div class="cta">
-      <a class="btn btn-invert" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-">Open the repository</a>
-      <a class="btn btn-ghost-invert" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/TEST_REPORT.md">Test report</a>
+      <a class="btn btn-invert" href="https://github.com/Iheb1Bekir/smartoptix">Open the repository</a>
+      <a class="btn btn-ghost-invert" href="https://github.com/Iheb1Bekir/smartoptix/blob/main/docs/TEST_REPORT.md">Test report</a>
     </div>
   </div>
 </section>
@@ -237,10 +241,10 @@ pytest</code></pre>
   <div class="wrap">
     <p><strong>SmartOptix</strong> · IEEE TSYP 13 RAS/VTS Challenge · MIT License</p>
     <p>Docs:
-      <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/ARCHITECTURE.md">Architecture</a> ·
-      <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/HARDWARE.md">Hardware</a> ·
-      <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/TECHNICAL_ASSESSMENT.md">Assessment</a> ·
-      <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/TEST_REPORT.md">Test report</a></p>
+      <a href="https://github.com/Iheb1Bekir/smartoptix/blob/main/docs/ARCHITECTURE.md">Architecture</a> ·
+      <a href="https://github.com/Iheb1Bekir/smartoptix/blob/main/docs/HARDWARE.md">Hardware</a> ·
+      <a href="https://github.com/Iheb1Bekir/smartoptix/blob/main/docs/TECHNICAL_ASSESSMENT.md">Assessment</a> ·
+      <a href="https://github.com/Iheb1Bekir/smartoptix/blob/main/docs/TEST_REPORT.md">Test report</a></p>
     <p class="small">Simulation built on <a href="https://eclipse.dev/sumo/">Eclipse SUMO</a>.
       Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</p>
   </div>

@@ -14,7 +14,7 @@ ISIMA in the **IEEE RAS/VTS Challenge of TSYP 13** (finals on 22 December 2025).
 | Source | Result |
 | --- | --- |
 | Author's projects folder | Nothing related to TSYP 13. |
-| GitHub `Iheb1Bekir` (public repos) | `RAS-VTS-challenge-tsyp-` (this repository): a single commit with a one-line README. |
+| GitHub `Iheb1Bekir` (public repos) | `RAS-VTS-challenge-tsyp-` (this repository, renamed `smartoptix` in December 2026): a single commit with a one-line README. |
 | Author's local PlatformIO workspace | ESP32 firmware of the vehicle node (see §3). |
 | Author's local downloads (WeTransfer, 18 Dec 2025) | Identical copy of the Drive sub-folder "New folder (7)". |
 | Project Google Drive folder "tsyp vts ras final" (shared by link) | Report, pitch video, demo videos, simulation package. |

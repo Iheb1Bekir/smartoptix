@@ -6,13 +6,13 @@
 Our team's entry in the IEEE RAS/VTS Challenge at TSYP 13, presented at the finals stage on
 22 December 2025.
 
-[![tests](https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/actions/workflows/tests.yml/badge.svg)](https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/actions/workflows/tests.yml)
+[![tests](https://github.com/Iheb1Bekir/smartoptix/actions/workflows/tests.yml/badge.svg)](https://github.com/Iheb1Bekir/smartoptix/actions/workflows/tests.yml)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
 ![SUMO 1.29](https://img.shields.io/badge/SUMO-1.29-0B7A75)
 ![ESP32 · PlatformIO](https://img.shields.io/badge/ESP32-PlatformIO-F5822A?logo=espressif&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 
-[**Project website**](https://iheb1bekir.github.io/RAS-VTS-challenge-tsyp-/) ·
+[**Project website**](https://iheb1bekir.github.io/smartoptix/) ·
 [Architecture](docs/ARCHITECTURE.md) ·
 [Hardware](docs/HARDWARE.md) ·
 [Technical assessment](docs/TECHNICAL_ASSESSMENT.md) ·
@@ -182,7 +182,7 @@ repository does not implement that design, so it cannot reproduce them:
 up.
 
 ```bash
-git clone https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-.git smartoptix
+git clone https://github.com/Iheb1Bekir/smartoptix.git
 cd smartoptix
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
@@ -206,6 +206,8 @@ pio run -d firmware/vehicle_node -e vehicle1 -t upload    # one environment per 
 ```
 
 ## Demo
+
+**Videos (Google Drive):** [▶ Pitch, 3 min 14 s](https://drive.google.com/file/d/1NEy_UI-4uAwEFsHkyQwIjCtBxLX2U4bw/view) · [▶ SUMO run on the Tunis network, 2 min 41 s](https://drive.google.com/file/d/1nyf7X8yHELGTkAAxQwvM8xz0wJOFPfh6/view)
 
 | **Simulated scenario** (rendered from the SUMO files) | **Pitch: architecture** |
 | --- | --- |
