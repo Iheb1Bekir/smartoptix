@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartOptix: decentralized truck–drone delivery | IEEE TSYP 13 RAS/VTS Challenge</title>
+  <meta name="description" content="SmartOptix: a decentralized truck–drone last-mile delivery system. SUMO simulation of Tunis with five assignment strategies, an ESP32 auction prototype, and a technical design built on auctions, consensus and digital pheromones. IEEE TSYP 13 RAS/VTS Challenge.">
+  <link rel="canonical" href="https://iheb1bekir.github.io/RAS-VTS-challenge-tsyp-/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SmartOptix: decentralized truck–drone delivery">
+  <meta property="og:description" content="Trucks and drones that coordinate without a central server. SUMO simulation of Tunis, ESP32 auction prototype, open source. IEEE TSYP 13 RAS/VTS Challenge.">
+  <meta property="og:url" content="https://iheb1bekir.github.io/RAS-VTS-challenge-tsyp-/">
+  <meta property="og:image" content="https://iheb1bekir.github.io/RAS-VTS-challenge-tsyp-/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SmartOptix title card with the Tunis road network and truck routes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ESO%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#top">SmartOptix</a>
+    <ul>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#built">What we built</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    <a class="btn btn-small" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">IEEE TSYP 13 · RAS/VTS Challenge · Finals stage, 22 Dec 2025</p>
+      <h1>Trucks and drones that deliver together, with no central server.</h1>
+      <p class="lead">SmartOptix is a decentralized last-mile delivery system. Vehicles auction
+        tasks among themselves, agree on winners over lossy radio links, and route with
+        <em>digital pheromones</em>, as ant colonies do.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-">View the code</a>
+        <a class="btn btn-ghost" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/ARCHITECTURE.md">Read the architecture</a>
+      </div>
+      <ul class="facts" aria-label="Key facts">
+        <li><strong>9</strong> trucks</li>
+        <li><strong>18</strong> drones</li>
+        <li><strong>5</strong> assignment strategies</li>
+        <li><strong>3</strong> ESP32 nodes</li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <img src="images/results/tunis-network-map.png" width="1040" height="1040"
+           alt="Road network of central Tunis with nine truck routes leaving a depot and twenty delivery points">
+      <figcaption>The simulated scenario: nine trucks leave a depot in Tunis, and drones fly the
+        last leg to 18 delivery points.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="problem" class="band">
+  <div class="wrap">
+    <h2>The problem</h2>
+    <p class="section-lead">Last-mile delivery is the most expensive step of logistics. Mixed
+      fleets help, with trucks as mobile depots and drones for the final leg, but coordinating them
+      is hard.</p>
+    <div class="cards four">
+      <article class="card"><h3>Single point of failure</h3><p>A central dispatcher needs infrastructure, and the whole fleet stops when it does.</p></article>
+      <article class="card"><h3>Unreliable radio</h3><p>Vehicle-to-vehicle links lose packets. The design assumes 20–40 % loss.</p></article>
+      <article class="card"><h3>Real-time allocation</h3><p>Tasks, traffic and batteries change while the fleet is moving.</p></article>
+      <article class="card"><h3>Scale</h3><p>The approach must work for a handful of vehicles and for dozens.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>The approach</h2>
+    <p class="section-lead">The technical report designs a fleet in which every vehicle runs the
+      same agent loop every 80–150 ms, using only what its neighbours tell it.</p>
+    <div class="split">
+      <div class="cards two">
+        <article class="card"><h3>Hybrid-cost auctions</h3><p>Bids mix distance, urgency, battery level, fairness and deadline slack.</p></article>
+        <article class="card"><h3>GSWG min-consensus</h3><p>Gossip agreement on the lowest bid, robust to packet loss: one winner per task.</p></article>
+        <article class="card"><h3>Digital pheromones</h3><p>Urgency, congestion, repulsion and energy fields diffuse through the road network.</p></article>
+        <article class="card"><h3>DLLR routing</h3><p>At each junction, pick the edge that makes progress and avoids congestion.</p></article>
+        <article class="card"><h3>Adaptive broadcast</h3><p>AVBR slows chatter when the channel is busy and gives bids priority.</p></article>
+        <article class="card"><h3>Atomic orders</h3><p>A customer's parcels are auctioned as one task, so an order is never split.</p></article>
+      </div>
+      <figure class="paper">
+        <img src="images/report/system-architecture.jpg" width="1000" height="1226" loading="lazy"
+             alt="System-level architecture diagram from the technical report">
+        <figcaption>System-level architecture (technical report, Fig. 1).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="built" class="band dark">
+  <div class="wrap">
+    <h2>What we built</h2>
+    <p class="section-lead">Two working parts, and one part that exists as a design. The
+      repository keeps them apart.</p>
+    <div class="cards three">
+      <article class="card">
+        <p class="status solid">Working · 43 tests</p>
+        <h3>SUMO simulation</h3>
+        <p>Nine trucks and eighteen drones on the real road network of Tunis (OpenStreetMap). Five
+          assignment strategies are compared: Greedy, Genetic, Hungarian, Dynamic and Manual.
+          Drones are energy-aware and follow a state machine. Output: CSV, JSON, plots and an
+          optional live 3D view.</p>
+        <p><a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/tree/main/simulation">simulation/</a></p>
+      </article>
+      <article class="card">
+        <p class="status outline">Builds · 3 boards</p>
+        <h3>ESP32 auction prototype</h3>
+        <p>Three boards auction a task every 10 s over ESP-NOW, with no access point and no
+          server. The lowest bid wins, and a fairness penalty spreads wins. A 16×2 LCD shows the
+          state and an LED marks the winner.</p>
+        <p><a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/HARDWARE.md">Hardware guide</a></p>
+      </article>
+      <article class="card">
+        <p class="status dashed">Design only</p>
+        <h3>Decentralized protocol stack</h3>
+        <p>The report specifies GSWG consensus, pheromone fields, DLLR routing and AVBR. The
+          recovered materials contain no code for them, and the repository says so.</p>
+        <p><a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/ARCHITECTURE.md#c-design-versus-code">Design versus code</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2>Results</h2>
+    <h3 class="sub">Verified: simulation after the fixes</h3>
+    <p>Seed 42, headless SUMO 1.29, 1,057 steps of 1 s each. Every number can be reproduced with
+      one command.</p>
+    <div class="table-scroll">
+      <table>
+        <caption class="sr-only">Delivery results per assignment strategy</caption>
+        <thead><tr><th scope="col">Strategy</th><th scope="col">Deliveries</th><th scope="col">Total drone distance</th><th scope="col">Avg. delivery time</th><th scope="col">Last delivery at</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dynamic</th><td>18 / 18</td><td><strong>14.65 km</strong></td><td><strong>162.8 s</strong></td><td>412 s</td></tr>
+          <tr><th scope="row">Hungarian</th><td>18 / 18</td><td>16.77 km</td><td>186.3 s</td><td>382 s</td></tr>
+          <tr><th scope="row">Genetic</th><td>18 / 18</td><td>16.77 km</td><td>186.3 s</td><td><strong>373 s</strong></td></tr>
+          <tr><th scope="row">Greedy</th><td>18 / 18</td><td>16.77 km</td><td>186.3 s</td><td>404 s</td></tr>
+          <tr><th scope="row">Manual (baseline)</th><td>18 / 18</td><td>17.31 km</td><td>192.3 s</td><td>392 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="chart">
+      <img src="images/results/algorithm-comparison.png" width="1350" height="510" loading="lazy"
+           alt="Bar charts of total drone distance and time of last delivery for each strategy">
+    </figure>
+    <p>Assigning deliveries to trucks already on the road (<strong>Dynamic</strong>) flies 15 %
+      less than the manual baseline. The static optimisers fly the same distance, because drones
+      launch at the depot. The <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/TECHNICAL_ASSESSMENT.md">technical assessment</a>
+      explains why.</p>
+
+    <h3 class="sub">Verified: bugs found in the original code</h3>
+    <div class="split narrow-fig">
+      <p>Re-running the code as submitted showed that the Genetic strategy reached only 9 of 18
+        destinations and that Dynamic delivered nothing. Eight bugs were fixed, from a broken
+        crossover to a firmware deadlock on packet loss, and 43 automated tests now guard against
+        them.</p>
+      <figure class="chart">
+        <img src="images/results/delivery-coverage.png" width="1200" height="540" loading="lazy"
+             alt="Unique destinations served per strategy, before and after the fixes: Genetic went from 9 to 18 and Dynamic from 0 to 18">
+      </figure>
+    </div>
+
+    <h3 class="sub">Reported in the technical report</h3>
+    <p class="note">These figures are for the full decentralized design. The code here does not
+      implement that design, so they are quoted, <strong>not reproduced</strong>.</p>
+    <ul class="metrics">
+      <li><strong>92.3 %</strong><span>on-time delivery rate (baselines: 83.4 % and 67.1 %)</span></li>
+      <li><strong>0.92</strong><span>Jain fairness index</span></li>
+      <li><strong>4.2 s</strong><span>auction convergence</span></li>
+      <li><strong>95.4 %</strong><span>consensus stability at 20–40 % packet loss</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="demo" class="band">
+  <div class="wrap">
+    <h2>Demo</h2>
+    <div class="gallery">
+      <figure><img src="images/demo/pitch-architecture-slide.jpg" width="1280" height="720" loading="lazy" alt="Architecture slide from the pitch video"><figcaption>Pitch: architecture</figcaption></figure>
+      <figure><img src="images/demo/pitch-pheromone-routing.jpg" width="1280" height="720" loading="lazy" alt="Pheromone routing slide from the pitch video"><figcaption>Pitch: pheromone routing</figcaption></figure>
+      <figure><img src="images/demo/mission-control-terminal.jpg" width="960" height="610" loading="lazy" alt="Terminal dashboard with truck, network and drone panels"><figcaption>Mission-control terminal demo*</figcaption></figure>
+      <figure><img src="images/demo/blender-town.jpg" width="960" height="482" loading="lazy" alt="3D town scene with a delivery van"><figcaption>3D town scene (Blender)*</figcaption></figure>
+      <figure><img src="images/demo/phase2-grid-sim.gif" width="480" height="361" loading="lazy" alt="Animated grid simulation: vehicles move between a central hub and task points on a 60 by 60 grid"><figcaption>Phase-2 grid simulation*</figcaption></figure>
+    </div>
+    <p class="note">* From the team's demo videos. Their source code and scene files are not in
+      the recovered materials, so they are shown for context only.</p>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>Team</h2>
+    <p class="section-lead">IEEE Student Branch of ISIMA.</p>
+    <ul class="team">
+      <li><strong>Mohamed Ali Jaadari</strong><span>Information systems student</span></li>
+      <li><strong>Iheb Bekir</strong><span>IoT and embedded systems student</span></li>
+      <li><strong>Mariem Saadouli</strong><span>IoT and embedded systems student</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band dark cta-band">
+  <div class="wrap">
+    <h2>Run it yourself</h2>
+    <pre><code>pip install -r simulation/requirements-dev.txt
+python simulation/dynamic_simulation.py -a dynamic --nogui --seed 42 --no-show
+pytest</code></pre>
+    <div class="cta">
+      <a class="btn btn-invert" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-">Open the repository</a>
+      <a class="btn btn-ghost-invert" href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/TEST_REPORT.md">Test report</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>SmartOptix</strong> · IEEE TSYP 13 RAS/VTS Challenge · MIT License</p>
+    <p>Docs:
+      <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/ARCHITECTURE.md">Architecture</a> ·
+      <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/HARDWARE.md">Hardware</a> ·
+      <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/TECHNICAL_ASSESSMENT.md">Assessment</a> ·
+      <a href="https://github.com/Iheb1Bekir/RAS-VTS-challenge-tsyp-/blob/main/docs/TEST_REPORT.md">Test report</a></p>
+    <p class="small">Simulation built on <a href="https://eclipse.dev/sumo/">Eclipse SUMO</a>.
+      Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</p>
+  </div>
+</footer>
+</body>
+</html>
