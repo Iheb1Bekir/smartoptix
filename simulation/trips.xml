@@ -1,0 +1,22 @@
+<trips>
+    <vType id="truck"
+           accel="0.8"
+           decel="4.5"
+           sigma="0.3"
+           length="12"
+           maxSpeed="25"
+           minGap="3.0"
+           guiShape="truck"
+           color="1,0,0"/>
+           
+    <trip id="truck1" type="truck" depart="0" from="11187684#7" to="11187684#7" via="759689201#0 210585024#1"/>
+    <trip id="truck2" type="truck" depart="10" from="11187684#7" to="11187684#7" via="157849903#2 210605519"/>
+    <trip id="truck3" type="truck" depart="20" from="11187684#7" to="11187684#7" via="556381108#1 11205349"/>
+    <trip id="truck4" type="truck" depart="30" from="11187684#7" to="11187684#7" via="215486793#6 215486793#3"/>
+    <trip id="truck5" type="truck" depart="40" from="11187684#7" to="11187684#7" via="1353302428#1 73538119#10"/>
+    <trip id="truck6" type="truck" depart="50" from="11187684#7" to="11187684#7" via="-213546067#0 423220347#1"/>
+    <trip id="truck7" type="truck" depart="60" from="11187684#7" to="11187684#7" via="-11179939#0 -11203462#3"/>
+    <trip id="truck8" type="truck" depart="70" from="11187684#7" to="11187684#7" via="215795049#5 44075507#1"/>
+    <trip id="truck9" type="truck" depart="80" from="11187684#7" to="11187684#7" via="-11200298#1 47528851#1"/>
+    <trip id="truck10" type="truck" depart="90" from="11187684#7" to="11187684#7" via="1111960838#6 215958382#9"/>
+</trips>

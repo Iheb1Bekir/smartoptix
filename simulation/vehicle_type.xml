@@ -1,0 +1,27 @@
+<vTypes>
+    <!-- Truck Definition -->
+    <vType id="truck" 
+           accel="0.8" 
+           decel="4.5" 
+           sigma="0.5" 
+           length="12" 
+           maxSpeed="25" 
+           minGap="2.5" 
+           emissionClass="HBEFA3/HDV" 
+           energyModel="electric"
+           guiShape="truck" 
+           color="1,0,0" />
+
+    <!-- Drone Definition -->
+    <vType id="drone" 
+           accel="3.0" 
+           decel="8.0" 
+           sigma="0.5" 
+           length="2" 
+           maxSpeed="50" 
+           minGap="1.0" 
+           emissionClass="Zero" 
+           energyModel="electric"
+           guiShape="bicycle" 
+           color="0,0,1" />
+</vTypes>
