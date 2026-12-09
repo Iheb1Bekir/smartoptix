@@ -1,0 +1,14 @@
+{
+  "algorithm": "Greedy",
+  "deliveries": 18,
+  "unique_destinations": 18,
+  "avg_delivery_time_steps": 186.28,
+  "avg_energy_units": 18.63,
+  "avg_distance_m": 931.39,
+  "total_drone_distance_m": 16765,
+  "energy_efficiency_m_per_unit": 50.0,
+  "last_delivery_step": 404,
+  "seed": 42,
+  "steps": 1057,
+  "sumo_gui": false
+}

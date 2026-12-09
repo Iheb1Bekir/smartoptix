@@ -1,0 +1,14 @@
+{
+  "algorithm": "None",
+  "deliveries": 18,
+  "unique_destinations": 18,
+  "avg_delivery_time_steps": 192.33,
+  "avg_energy_units": 19.23,
+  "avg_distance_m": 961.67,
+  "total_drone_distance_m": 17310,
+  "energy_efficiency_m_per_unit": 50.0,
+  "last_delivery_step": 392,
+  "seed": 42,
+  "steps": 1057,
+  "sumo_gui": false
+}

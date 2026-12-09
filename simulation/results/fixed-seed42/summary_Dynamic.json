@@ -1,0 +1,14 @@
+{
+  "algorithm": "Dynamic",
+  "deliveries": 18,
+  "unique_destinations": 18,
+  "avg_delivery_time_steps": 162.78,
+  "avg_energy_units": 16.28,
+  "avg_distance_m": 813.89,
+  "total_drone_distance_m": 14650,
+  "energy_efficiency_m_per_unit": 50.0,
+  "last_delivery_step": 412,
+  "seed": 42,
+  "steps": 1057,
+  "sumo_gui": false
+}
